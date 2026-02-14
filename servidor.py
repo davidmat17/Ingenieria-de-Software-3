@@ -14,7 +14,7 @@ lock = threading.Lock()
 
 MAX_WORKERS = 20
 
-# 🔹 Función para verificar si un número es primo
+# Función es primo
 def es_primo(n):
     if n < 2:
         return False
@@ -23,7 +23,7 @@ def es_primo(n):
             return False
     return True
 
-# 🔹 Inicializar base de datos
+# Inicializar base de datos
 def init_db():
     if not os.path.exists(DB):
         conn = sqlite3.connect(DB)
@@ -41,7 +41,7 @@ def init_db():
         conn.commit()
         conn.close()
 
-# 🔹 Función que maneja cada cliente
+# Función que maneja cada cliente
 def handle_client(client_socket, addr):
     print(f"Conexión desde {addr}")
     try:
@@ -67,7 +67,7 @@ def handle_client(client_socket, addr):
 
                 client_socket.sendall(response.encode('utf-8'))
 
-                # 🔹 Persistencia protegida con lock
+                # Persistencia protegida 
                 with lock:
                     conn = sqlite3.connect(DB)
                     cursor = conn.cursor()
@@ -92,19 +92,19 @@ def handle_client(client_socket, addr):
         client_socket.close()
         print(f"Conexión con {addr} cerrada")
 
-# 🔹 Inicializar base de datos
+# Inicializar base de datos
 init_db()
 
-# 🔹 Crear socket TCP
+# Crear socket TCP
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server_socket.bind((HOST, PORT))
 server_socket.listen(5)
 print(f"Servidor TCP escuchando en {HOST}:{PORT}...")
 
-# 🔹 Crear Thread Pool
+#  Crear Thread Pool
 executor = ThreadPoolExecutor(max_workers=MAX_WORKERS)
 
-# 🔹 Loop principal
+# Loop principal
 while True:
     client_socket, addr = server_socket.accept()
     executor.submit(handle_client, client_socket, addr)
